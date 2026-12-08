@@ -22,11 +22,11 @@ suppressPackageStartupMessages({
 # ----------------------------- CONFIGURATION ---------------------------------
 
 cool_files <- c(
-  control = "hihics/GSM9574810_OV_siCTCF_Unst_A.prejuicer.hic",
-  treatment = "hihics/GSM9574812_OV_siCTCF_LPS_A.prejuicer.hic"
+  siNeg_Unst_A  = "hihics/GSM9574806_OV_siNeg_Unst_A.prejuicer.hic",
+  siCTCF_Unst_A = "hihics/GSM9574810_OV_siCTCF_Unst_A.prejuicer.hic"
 )
 
-outdir <- "HiContacts"
+outdir <- "HiContacts_A"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 
 RESOLUTION <- 50000L
