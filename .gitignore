@@ -1,0 +1,11 @@
+hihics
+raw
+tmp/
+pkgs/
+.Renviron
+*.hic
+*.mcool
+*.pairs*
+nohup.out
+.Rhistory
+.RData
