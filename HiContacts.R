@@ -55,6 +55,7 @@ for (sample in names(cool_files)) {
 
   message("\nProcessing sample: ", sample)
   cool_file <- unname(cool_files[[sample]])
+  prefix <- substr(sample, 1, 5)
 
   sample_dir <- file.path(outdir, sample)
   dir.create(sample_dir, recursive = TRUE, showWarnings = FALSE)
@@ -87,7 +88,7 @@ for (sample in names(cool_files)) {
   p_saddle <- plotSaddle(hic_chr)
 
   ggsave(
-    filename = file.path(sample_dir, "compartment_saddle.png"),
+    filename = file.path(sample_dir, paste0(prefix, "_compartment_saddle.png")),
     plot = p_saddle,
     width = 7,
     height = 6,
@@ -101,12 +102,12 @@ for (sample in names(cool_files)) {
 
     export(
       compartments[compartments$compartment == "A"],
-      file.path(sample_dir, "compartments_A.bed")
+      file.path(sample_dir, paste0(prefix, "_compartments_A.bed"))
     )
 
     export(
       compartments[compartments$compartment == "B"],
-      file.path(sample_dir, "compartments_B.bed")
+      file.path(sample_dir, paste0(prefix, "_compartments_B.bed"))
     )
   }
 
@@ -139,7 +140,7 @@ for (sample in names(cool_files)) {
     ggsave(
       filename = file.path(
         sample_dir,
-        paste0(gene, "_contact_map.png")
+        paste0(prefix, "_", gene, "_contact_map.png")
       ),
       plot = p_matrix,
       width = 8,
@@ -163,7 +164,7 @@ for (sample in names(cool_files)) {
         borders,
         file.path(
           sample_dir,
-          paste0(gene, "_TAD_boundaries.bed")
+          paste0(prefix, "_", gene, "_TAD_boundaries.bed")
         )
       )
     }
@@ -180,7 +181,7 @@ for (sample in names(cool_files)) {
     ggsave(
       filename = file.path(
         sample_dir,
-        paste0(gene, "_contact_map_TAD_boundaries.png")
+        paste0(prefix, "_", gene, "_contact_map_TAD_boundaries.png")
       ),
       plot = p_borders,
       width = 8,
@@ -196,7 +197,7 @@ for (sample in names(cool_files)) {
         coverage(insulation, weight = "insulation"),
         file.path(
           sample_dir,
-          paste0(gene, "_insulation.bw")
+          paste0(prefix, "_", gene, "_insulation.bw")
         )
       )
     }
