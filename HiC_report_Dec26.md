@@ -21,8 +21,8 @@ ln -s /home/intens2026/data/hi_hi_hiC/hihics ~/hi_c/hihics
 |A|GSM9574806_OV_siNeg_Unst_A|GSM9574810_OV_siCTCF_Unst_A|
 |B|GSM9574807_OV_siNeg_Unst_B|GSM9574811_OV_siCTCF_Unst_B|
 |C|GSM9574814_OV_siNeg_Unst_C|GSM9574816_OV_siCTCF_Unst_C|
-Скрипт `HiContacts.R` запускался отдельно для каждой пары siNeg/siCTCF (для разрешения 50 и 20 kb, при инсуляционном окне постоянного размера = 50 kb). Версии скрипта и результаты сохраняли в git.
 
+Скрипт `HiContacts.R` запускался отдельно для каждой пары siNeg/siCTCF (для разрешения 50 и 20 kb, при инсуляционном окне постоянного размера = 50 kb). Версии скрипта и результаты сохраняли в git.
 
 ### Анализ структуры A/B-компартментов:
 
