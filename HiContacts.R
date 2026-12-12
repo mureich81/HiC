@@ -18,18 +18,19 @@ suppressPackageStartupMessages({
   library(rtracklayer)
   library(GenomicRanges)
 })
+BiocParallel::register(BiocParallel::SerialParam())
 
 # ----------------------------- CONFIGURATION ---------------------------------
 
 cool_files <- c(
-  siNeg_Unst_A  = "hihics/GSM9574814_OV_siNeg_Unst_C.prejuicer.hic",
-  siCTCF_Unst_A = "hihics/GSM9574816_OV_siCTCF_Unst_C.prejuicer.hic"
+  siNeg_Unst_A  = "hihics/GSM9574806_OV_siNeg_Unst_A.prejuicer.hic",
+  siCTCF_Unst_A = "hihics/GSM9574810_OV_siCTCF_Unst_A.prejuicer.hic"
 )
 
-outdir <- "HiContacts_C"
+outdir <- "HiContacts_A_20kb"
 dir.create(outdir, recursive = TRUE, showWarnings = FALSE)
 
-RESOLUTION <- 50000L
+RESOLUTION <- 20000L
 
 # Use chromosome names exactly as they appear in the .cool files.
 regions <- list(

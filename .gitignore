@@ -9,3 +9,5 @@ pkgs/
 nohup.out
 .Rhistory
 .RData
+*.log
+.Rproj.user/
